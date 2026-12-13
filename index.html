@@ -114,6 +114,46 @@
   .cat-note{margin-top:22px;font-size:.92rem;color:var(--soft)}
   .cat-note a{color:var(--wine);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
+  .cat-grid[hidden]{display:none}
+
+  /* full catalog */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+  .chip{font:inherit;font-size:.95rem;font-weight:500;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--milk);color:var(--ink);cursor:pointer}
+  .chip span{color:var(--soft);font-weight:400;margin-left:4px}
+  .chip[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff}
+  .chip[aria-pressed="true"] span{color:#ecd3d9}
+  .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px}
+  .prod{display:flex;flex-direction:column}
+  .prod .pic{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--blush);border:0;padding:0;cursor:zoom-in;display:block;width:100%}
+  .prod .pic img{width:100%;height:100%;object-fit:cover}
+  .prod .count{position:absolute;right:10px;bottom:10px;background:rgba(35,26,29,.72);color:#fff;font-size:.78rem;padding:3px 9px;border-radius:999px}
+  .prod .sale{position:absolute;left:10px;top:10px;background:var(--wine);color:#fff;font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:999px}
+  .prod h3{font-size:1rem;font-weight:600;line-height:1.35;margin:12px 0 4px}
+  .prod .d{font-size:.86rem;color:var(--soft);line-height:1.45;margin-bottom:8px}
+  .prod .pr{margin-top:auto;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .prod .pr b{font-size:1.08rem;color:var(--wine)}
+  .prod .pr s{font-size:.88rem;color:var(--soft)}
+  .prod .acts{display:flex;gap:8px;margin-top:10px}
+  .prod .acts a{flex:1;text-align:center;font-size:.88rem;font-weight:600;padding:9px 8px;border-radius:10px}
+  .prod .acts .o{background:var(--tg);color:#fff}
+  .prod .acts .o:hover{background:#1a86ba}
+  .prod .acts .s{border:1.5px solid var(--line)}
+  .prod .acts .s:hover{border-color:var(--ink)}
+
+  /* lightbox */
+  dialog.lb{border:0;padding:0;margin:auto;background:transparent;max-width:min(92vw,560px);width:100%;max-height:96vh;overflow:visible}
+  dialog.lb::backdrop{background:rgba(35,26,29,.82)}
+  .lb-box{background:var(--milk);border-radius:20px;overflow:hidden}
+  .lb-img{height:min(74vh,700px);background:#000}
+  .lb-img img{width:100%;height:100%;object-fit:contain}
+  .lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+  .lb-bar h3{font-size:1rem;font-weight:600}
+  .lb-bar b{color:var(--wine)}
+  .lb-nav{display:flex;gap:8px}
+  .lb-nav button,.lb-x{font:inherit;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem;color:var(--ink)}
+  .lb-x{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.92)}
+  .lb-wrap{position:relative}
+
   /* promise */
   .promise{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
   .promise h3{font-family:Unbounded,sans-serif;font-weight:600;font-size:1.15rem;margin:16px 0 8px;color:var(--wine)}
@@ -169,6 +209,7 @@
     .cat.big{grid-column:span 2;grid-row:auto}
     .cat.big .ph{min-height:0;aspect-ratio:16/9}
     .promise,.steps{grid-template-columns:1fr;gap:28px}
+    .pgrid{grid-template-columns:repeat(3,1fr)}
     .opt{grid-template-columns:1fr;padding:40px 28px}
     .store{grid-template-columns:1fr}
     .sec-head{flex-direction:column;align-items:flex-start}
@@ -180,6 +221,11 @@
     .nav .btn{display:none}
     .facts{grid-template-columns:repeat(2,auto)}
     .cat-grid{grid-template-columns:1fr}
+    .pgrid{grid-template-columns:repeat(2,1fr);gap:20px 12px}
+    .prod .acts{flex-direction:column;gap:6px}
+    .prod h3{font-size:.94rem}
+    .filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -24px 24px;padding:0 24px 6px}
+    .chip{white-space:nowrap}
     .cat.big,.cat.wide{grid-column:auto}
     .cat.wide .ph{aspect-ratio:4/3}
     .stage{aspect-ratio:4/5}
@@ -270,9 +316,11 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 id="cat-h" class="display">Katalog</h2>
-        <p>Har kuni yangi mahsulotlar keladi. Toʻliq roʻyxat va yangi kelganlar Telegram kanalimizda.</p>
+        <p>Oxirgi bir oyda kelgan mahsulotlar. Rasmni bossangiz, kattaroq koʻrinadi. Yangi kelganlar har kuni Telegram kanalimizda.</p>
       </div>
-      <div class="cat-grid">
+      <div class="filters" role="toolbar" aria-label="Turi boʻyicha saralash" id="filters"></div>
+      <div class="pgrid" id="pgrid"></div>
+      <div class="cat-grid" hidden>
         <a class="cat big" href="https://t.me/monabranduz" target="_blank" rel="noopener">
           <div class="ph fab-postel"><img src="img/postel.jpg" alt="" onerror="this.parentNode.classList.add('noimg')"></div>
           <div class="txt"><div><h3>Postel toʻplamlari</h3><p>Bir va ikki kishilik komplektlar</p></div><span class="from">130 000 soʻmdan</span></div>
@@ -405,7 +453,80 @@
   <a class="btn btn-wine" href="tel:+998772350777"><svg><use href="#i-phone"/></svg>Qoʻngʻiroq</a>
 </div>
 
+<dialog class="lb" id="lb" aria-label="Mahsulot rasmlari">
+  <div class="lb-box">
+    <div class="lb-wrap">
+      <div class="lb-img"><img id="lb-img" alt=""></div>
+      <button class="lb-x" id="lb-x" aria-label="Yopish">✕</button>
+    </div>
+    <div class="lb-bar">
+      <div><h3 id="lb-name"></h3><b id="lb-price"></b></div>
+      <div class="lb-nav"><button id="lb-prev" aria-label="Oldingi rasm">‹</button><button id="lb-next" aria-label="Keyingi rasm">›</button></div>
+    </div>
+  </div>
+</dialog>
+
+<script src="products.js"></script>
 <script>
+  // ===== full catalog =====
+  (function () {
+    const P = window.PRODUCTS || [], C = window.CATEGORIES || [];
+    const fmt = n => n.toLocaleString('ru-RU').replace(/ /g, ' ');
+    const priceOf = p => p.price ? fmt(p.price) + ' soʻm' + (p.from ? 'dan' : '') : (p.priceText || 'Narxini soʻrang');
+    const grid = document.getElementById('pgrid'), bar = document.getElementById('filters');
+    let cur = 'all';
+
+    const counts = {}; P.forEach(p => counts[p.cat] = (counts[p.cat] || 0) + 1);
+    const chips = [['all', 'Hammasi', P.length]].concat(C.filter(c => counts[c[0]]).map(c => [c[0], c[1], counts[c[0]]]));
+    bar.innerHTML = chips.map(([k, n, c]) => `<button class="chip" data-k="${k}" aria-pressed="${k === 'all'}">${n}<span>${c}</span></button>`).join('');
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      cur = b.dataset.k;
+      bar.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b));
+      render();
+    });
+
+    function render() {
+      const list = P.filter(p => cur === 'all' || p.cat === cur);
+      grid.innerHTML = list.map(p => {
+        const post = p.post || p.id;
+        return `<article class="prod">
+          <button class="pic" data-id="${p.id}" aria-label="${p.name} — rasmlarni koʻrish">
+            <img src="img/p/${p.id}-1.jpg" alt="${p.name}" loading="lazy">
+            ${p.old ? '<span class="sale">Chegirma</span>' : ''}
+            ${p.img > 1 ? `<span class="count">${p.img} ta rasm</span>` : ''}
+          </button>
+          <h3>${p.name}</h3>
+          ${p.desc ? `<p class="d">${p.desc}</p>` : ''}
+          <div class="pr"><b>${priceOf(p)}</b>${p.old ? `<s>${fmt(p.old)}</s>` : ''}</div>
+          <div class="acts">
+            <a class="o" href="https://t.me/MONABRAND999" target="_blank" rel="noopener">Buyurtma</a>
+            <a class="s" href="https://t.me/monabranduz/${post}" target="_blank" rel="noopener">Telegramda</a>
+          </div>
+        </article>`;
+      }).join('');
+    }
+    render();
+
+    // lightbox
+    const lb = document.getElementById('lb'), li = document.getElementById('lb-img');
+    let lp = null, idx = 1;
+    const show = () => { li.src = `img/p/${lp.id}-${idx}.jpg`; li.alt = lp.name + ', ' + idx + '-rasm'; };
+    grid.addEventListener('click', e => {
+      const b = e.target.closest('.pic'); if (!b) return;
+      lp = P.find(p => p.id === b.dataset.id); idx = 1;
+      document.getElementById('lb-name').textContent = lp.name;
+      document.getElementById('lb-price').textContent = priceOf(lp);
+      document.querySelector('.lb-nav').style.display = lp.img > 1 ? '' : 'none';
+      show(); lb.showModal();
+    });
+    document.getElementById('lb-next').onclick = () => { idx = idx % lp.img + 1; show(); };
+    document.getElementById('lb-prev').onclick = () => { idx = (idx + lp.img - 2) % lp.img + 1; show(); };
+    document.getElementById('lb-x').onclick = () => lb.close();
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+    lb.addEventListener('keydown', e => { if (!lp || lp.img < 2) return; if (e.key === 'ArrowRight') document.getElementById('lb-next').click(); if (e.key === 'ArrowLeft') document.getElementById('lb-prev').click(); });
+  })();
+
   document.getElementById('y').textContent = new Date().getFullYear();
   const info = {
     pled:    ['Barashka pled', '150×200 va 200×230 oʻlchamlarda', '125 000'],
