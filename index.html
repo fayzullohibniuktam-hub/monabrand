@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MONABRAND — Xitoy original uy tekstili, Toshkent</title>
+<meta name="description" content="Postel toʻplamlari, pledlar, xalatlar va bolalar mahsulotlari. Faqat Xitoy original. Dona va ulgurji savdo. Toshkent, Chilonzor.">
+<meta property="og:title" content="MONABRAND — Xitoy original uy tekstili">
+<meta property="og:description" content="Postel, pled, xalat va bolalar mahsulotlari. Dona va ulgurji. Buyurtma: @MONABRAND999">
+<meta name="theme-color" content="#5e1a33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine:#5e1a33;      /* asosiy brend rangi */
+    --wine-2:#7d2847;
+    --blush:#f4e4e6;     /* yumshoq pushti fon */
+    --milk:#fffcfa;      /* asosiy fon */
+    --ink:#231a1d;       /* matn */
+    --soft:#6e6064;      /* ikkinchi darajali matn */
+    --sage:#b7c2b0;
+    --line:#ead7da;
+    --tg:#229ed9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+  body{font-family:Onest,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--milk);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  :focus-visible{outline:3px solid var(--tg);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .display{font-family:Unbounded,Onest,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.08}
+
+  /* ===== top strip ===== */
+  .strip{background:var(--wine);color:#f7e8ec;font-size:.85rem;text-align:center;padding:8px 16px}
+  .strip a{text-decoration:underline;text-underline-offset:3px}
+
+  /* ===== header ===== */
+  header{position:sticky;top:0;z-index:40;background:rgba(255,252,250,.92);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+  .mark{display:flex;align-items:baseline;gap:8px}
+  .mark b{font-family:Unbounded,sans-serif;font-weight:600;font-size:1.5rem;color:var(--wine);letter-spacing:.02em}
+  .mark span{font-size:.8rem;color:var(--soft);letter-spacing:.04em}
+  .menu{display:flex;gap:30px;list-style:none;font-weight:500;font-size:.97rem}
+  .menu a{padding:6px 0;border-bottom:2px solid transparent}
+  .menu a:hover{border-color:var(--wine)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:14px;font-weight:600;font-size:1rem;border:0;cursor:pointer;transition:background .2s,color .2s}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-tg{background:var(--tg);color:#fff}
+  .btn-tg:hover{background:#1a86ba}
+  .btn-wine{background:var(--wine);color:#fff}
+  .btn-wine:hover{background:var(--wine-2)}
+  .btn-line{border:1.5px solid currentColor}
+  .btn-line:hover{background:var(--ink);color:var(--milk);border-color:var(--ink)}
+  .btn-sm{padding:11px 18px;font-size:.92rem;border-radius:12px}
+
+  /* ===== hero: swatch showroom ===== */
+  .hero{padding:56px 0 72px}
+  .hero-grid{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(2.2rem,4.4vw,3.6rem);margin-bottom:22px;color:var(--wine)}
+  .hero .lead{font-size:1.15rem;color:var(--soft);max-width:28em;margin-bottom:30px}
+  .hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+  .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 34px;padding-top:26px;border-top:1px solid var(--line)}
+  .facts dt{font-size:.85rem;color:var(--soft)}
+  .facts dd{font-weight:600;font-size:1.05rem}
+
+  .showroom{position:relative}
+  .stage{position:relative;aspect-ratio:5/4;border-radius:28px;overflow:hidden;background:var(--blush)}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}
+  .slide.on{opacity:1}
+  .slide img{width:100%;height:100%;object-fit:cover}
+  .label{position:absolute;left:20px;bottom:20px;right:20px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;background:rgba(255,252,250,.94);border-radius:18px;padding:16px 20px}
+  .label h2{font-size:1.15rem;font-family:Unbounded,sans-serif;font-weight:600}
+  .label p{font-size:.9rem;color:var(--soft)}
+  .label .price{text-align:right;white-space:nowrap}
+  .label .price b{display:block;font-size:1.35rem;color:var(--wine)}
+  .label .price small{font-size:.8rem;color:var(--soft)}
+  .swatches{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+  .sw{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:500;font-size:.95rem;cursor:pointer;color:var(--ink)}
+  .sw i{width:30px;height:30px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.06)}
+  .sw[aria-selected="true"]{border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine)}
+
+  /* fabric fallbacks (rasm boʻlmasa) */
+  .fab-postel{background:repeating-linear-gradient(90deg,#efe3e5 0 22px,#fbf4f5 22px 44px)}
+  .fab-pled{background-color:#d8c2b1;background-image:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55) 0 5px,transparent 6px),radial-gradient(circle at 70% 70%,rgba(255,255,255,.4) 0 5px,transparent 6px);background-size:22px 22px}
+  .fab-xalat{background-color:#9fae98;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.2) 0 3px,transparent 3px 11px),repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 3px,transparent 3px 11px)}
+  .fab-bolalar{background-color:#f2cfd8;background-image:radial-gradient(#fff 3.5px,transparent 4px);background-size:24px 24px}
+  .noimg img{display:none}
+
+  /* ===== sections ===== */
+  section{padding:96px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px}
+  .sec-head h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+  .sec-head p{color:var(--soft);max-width:30em}
+
+  /* catalog */
+  .catalog{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .cat-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:20px}
+  .cat{position:relative;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--milk);border:1px solid var(--line)}
+  .cat .ph{position:relative;aspect-ratio:4/3;overflow:hidden}
+  .cat .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .cat:hover .ph img{transform:scale(1.04)}
+  .cat.big{grid-row:span 2}
+  .cat.big .ph{aspect-ratio:auto;flex:1;min-height:340px}
+  .cat.wide{grid-column:span 2}
+  .cat.wide .ph{aspect-ratio:21/8}
+  .cat.wide .ph img{object-position:center 30%}
+  .cat .txt{padding:20px 22px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+  .cat h3{font-family:Unbounded,sans-serif;font-weight:600;font-size:1.1rem;margin-bottom:4px}
+  .cat .txt p{font-size:.92rem;color:var(--soft)}
+  .cat .from{white-space:nowrap;font-weight:600;color:var(--wine)}
+  .cat-note{margin-top:22px;font-size:.92rem;color:var(--soft)}
+  .cat-note a{color:var(--wine);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+  /* promise */
+  .promise{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .promise h3{font-family:Unbounded,sans-serif;font-weight:600;font-size:1.15rem;margin:16px 0 8px;color:var(--wine)}
+  .promise p{color:var(--soft)}
+  .promise svg{width:40px;height:40px;color:var(--wine)}
+
+  /* wholesale band */
+  .opt{background:var(--wine);color:#fbeef1;border-radius:32px;padding:64px;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+  .opt h2{font-size:clamp(1.7rem,3vw,2.5rem);color:#fff;margin-bottom:16px}
+  .opt p{color:#ecd3d9;max-width:32em}
+  .opt ul{list-style:none;display:grid;gap:14px}
+  .opt li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.07);border-radius:16px;padding:16px 18px}
+  .opt li b{display:block;color:#fff}
+  .opt li span{font-size:.92rem;color:#e6c6ce}
+  .opt .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .opt .btn-line{color:#fff}
+  .opt .btn-line:hover{background:#fff;color:var(--wine);border-color:#fff}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:st}
+  .step{padding:28px 0 0;border-top:2px solid var(--ink)}
+  .step::before{counter-increment:st;content:counter(st);font-family:Unbounded,sans-serif;font-weight:600;font-size:1rem;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blush);color:var(--wine);margin-bottom:16px}
+  .step h3{font-size:1.15rem;font-weight:600;margin-bottom:6px}
+  .step p{color:var(--soft)}
+  .step a{color:var(--wine);font-weight:600}
+
+  /* store */
+  .store{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px}
+  .card h3{font-family:Unbounded,sans-serif;font-weight:600;font-size:1.2rem;margin-bottom:18px}
+  .card dl{display:grid;grid-template-columns:140px 1fr;gap:14px 18px}
+  .card dt{color:var(--soft);font-size:.95rem}
+  .card dd{font-weight:500}
+  .card dd a{color:var(--wine);font-weight:600}
+  .card .off{color:var(--wine);font-weight:600}
+  .card .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+
+  footer{background:var(--ink);color:#cbbfc2;padding:48px 0 40px;margin-top:96px;font-size:.93rem}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;align-items:flex-start}
+  .foot .mark b{color:#fff}
+  .foot .mark span{color:#a8999d}
+  .foot nav{display:flex;gap:22px;flex-wrap:wrap}
+  .foot nav a:hover{color:#fff}
+  .foot small{display:block;margin-top:28px;color:#8f8185}
+
+  /* mobile order bar */
+  .mbar{display:none}
+
+  @media (max-width:980px){
+    .menu{display:none}
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .cat-grid{grid-template-columns:1fr 1fr}
+    .cat.big{grid-column:span 2;grid-row:auto}
+    .cat.big .ph{min-height:0;aspect-ratio:16/9}
+    .promise,.steps{grid-template-columns:1fr;gap:28px}
+    .opt{grid-template-columns:1fr;padding:40px 28px}
+    .store{grid-template-columns:1fr}
+    .sec-head{flex-direction:column;align-items:flex-start}
+  }
+  @media (max-width:600px){
+    body{font-size:16px}
+    section{padding:68px 0}
+    .hero{padding:32px 0 56px}
+    .nav .btn{display:none}
+    .facts{grid-template-columns:repeat(2,auto)}
+    .cat-grid{grid-template-columns:1fr}
+    .cat.big,.cat.wide{grid-column:auto}
+    .cat.wide .ph{aspect-ratio:4/3}
+    .stage{aspect-ratio:4/5}
+    .label{left:10px;right:10px;bottom:10px;padding:12px 14px;align-items:center}
+    .label h2{font-size:.98rem}
+    .label p{display:none}
+    .label .price b{font-size:1.1rem}
+    .card dl{grid-template-columns:1fr;gap:2px}
+    .card dd{margin-bottom:12px}
+    .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;gap:10px}
+    .mbar .btn{flex:1;padding:14px;box-shadow:0 10px 30px -10px rgba(35,26,29,.5)}
+    footer{padding-bottom:110px}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M9.04 15.47 8.7 20.3c.48 0 .69-.2.94-.45l2.25-2.15 4.66 3.41c.85.47 1.46.22 1.69-.79l3.06-14.35c.27-1.27-.46-1.77-1.29-1.46L1.98 9.42c-1.23.48-1.21 1.17-.21 1.48l4.6 1.43L17.06 5.6c.5-.33.96-.15.58.18z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<div class="strip">Ish vaqti 09:00–19:00. Dushanba va juma — dam olish kuni. Buyurtma: <a href="https://t.me/MONABRAND999" target="_blank" rel="noopener">@MONABRAND999</a></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="mark" aria-label="MONABRAND bosh sahifa"><b>MONA</b><span>brand</span></a>
+    <ul class="menu">
+      <li><a href="#katalog">Katalog</a></li>
+      <li><a href="#ulgurji">Ulgurji</a></li>
+      <li><a href="#buyurtma">Qanday buyurtma beriladi</a></li>
+      <li><a href="#dokon">Doʻkon</a></li>
+    </ul>
+    <a class="btn btn-tg btn-sm" href="https://t.me/MONABRAND999" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegramda yozish</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="h1" class="display">Uy uchun yumshoq va issiq tekstil</h1>
+        <p class="lead">Postel toʻplamlari, pledlar, xalatlar va bolalar mahsulotlari. Hammasi Xitoydan original. Bitta dona ham, ulgurji ham sotamiz.</p>
+        <div class="actions">
+          <a class="btn btn-tg" href="https://t.me/MONABRAND999" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Buyurtma berish</a>
+          <a class="btn btn-line" href="https://t.me/monabranduz" target="_blank" rel="noopener">Katalogni Telegramda koʻrish</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Telegramda</dt><dd>14 000+ mijoz</dd></div>
+          <div><dt>Sotuv</dt><dd>Dona va ulgurji</dd></div>
+          <div><dt>Doʻkon</dt><dd>Chilonzor</dd></div>
+        </dl>
+      </div>
+
+      <div class="showroom">
+        <div class="stage" id="stage">
+          <figure class="slide fab-pled" data-k="pled">
+            <img src="img/pled.jpg" alt="Barashka pled" onerror="this.parentNode.classList.add('noimg')">
+          </figure>
+          <figure class="slide on fab-postel" data-k="postel">
+            <img src="img/postel.jpg" alt="Postel toʻplami" onerror="this.parentNode.classList.add('noimg')">
+          </figure>
+          <figure class="slide fab-xalat" data-k="xalat">
+            <img src="img/xalat.jpg" alt="Xalat" onerror="this.parentNode.classList.add('noimg')">
+          </figure>
+          <figure class="slide fab-bolalar" data-k="bolalar">
+            <img src="img/bolalar.jpg" alt="Bolalar xalati" onerror="this.parentNode.classList.add('noimg')">
+          </figure>
+          <div class="label" aria-live="polite">
+            <div><h2 id="l-name">Postel toʻplami</h2><p id="l-desc">Bir va ikki kishilik komplektlar</p></div>
+            <div class="price"><b id="l-price">130 000</b><small>soʻmdan, donasi</small></div>
+          </div>
+        </div>
+        <div class="swatches" role="tablist" aria-label="Mahsulot turini tanlang">
+          <button class="sw" role="tab" aria-selected="true" data-k="postel"><i class="fab-postel"></i>Postel</button>
+          <button class="sw" role="tab" aria-selected="false" data-k="pled"><i class="fab-pled"></i>Pled</button>
+          <button class="sw" role="tab" aria-selected="false" data-k="xalat"><i class="fab-xalat"></i>Xalat</button>
+          <button class="sw" role="tab" aria-selected="false" data-k="bolalar"><i class="fab-bolalar"></i>Bolalar uchun</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section class="catalog" id="katalog" aria-labelledby="cat-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="cat-h" class="display">Katalog</h2>
+        <p>Har kuni yangi mahsulotlar keladi. Toʻliq roʻyxat va yangi kelganlar Telegram kanalimizda.</p>
+      </div>
+      <div class="cat-grid">
+        <a class="cat big" href="https://t.me/monabranduz" target="_blank" rel="noopener">
+          <div class="ph fab-postel"><img src="img/postel.jpg" alt="" onerror="this.parentNode.classList.add('noimg')"></div>
+          <div class="txt"><div><h3>Postel toʻplamlari</h3><p>Bir va ikki kishilik komplektlar</p></div><span class="from">130 000 soʻmdan</span></div>
+        </a>
+        <a class="cat" href="https://t.me/monabranduz" target="_blank" rel="noopener">
+          <div class="ph fab-pled"><img src="img/pled.jpg" alt="" onerror="this.parentNode.classList.add('noimg')"></div>
+          <div class="txt"><div><h3>Pledlar</h3><p>Barashka, 2 xil oʻlcham</p></div><span class="from">125 000 soʻmdan</span></div>
+        </a>
+        <a class="cat" href="https://t.me/monabranduz" target="_blank" rel="noopener">
+          <div class="ph fab-xalat"><img src="img/xalat.jpg" alt="" onerror="this.parentNode.classList.add('noimg')"></div>
+          <div class="txt"><div><h3>Xalatlar</h3><p>Kattalar uchun, standart oʻlcham</p></div><span class="from">220 000 soʻmdan</span></div>
+        </a>
+        <a class="cat wide" href="https://t.me/monabranduz" target="_blank" rel="noopener">
+          <div class="ph fab-bolalar"><img src="img/bolalar.jpg" alt="" onerror="this.parentNode.classList.add('noimg')"></div>
+          <div class="txt"><div><h3>Bolalar uchun</h3><p>Quloqchali xalatlar 120–150 sm boʻyga va bolalar toʻplamlari</p></div><span class="from">95 000 soʻmdan</span></div>
+        </a>
+      </div>
+      <p class="cat-note">Narxlar oʻzgarishi mumkin. Aniq narx va bor-yoʻqligini <a href="https://t.me/MONABRAND999" target="_blank" rel="noopener">@MONABRAND999</a> dan soʻrang.</p>
+    </div>
+  </section>
+
+  <!-- PROMISE -->
+  <section aria-label="Afzalliklar">
+    <div class="wrap promise">
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>
+        <h3>Faqat original</h3>
+        <p>Mahsulotlar toʻgʻridan-toʻgʻri Xitoydan keladi. Sifatini oʻzingiz qoʻlda ushlab koʻrishingiz mumkin.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+        <h3>Bitta donadan ham</h3>
+        <p>Oʻzingiz uchun bitta pled kerakmi yoki doʻkoningiz uchun yuzta — ikkalasiga ham narx bor.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <h3>Tez javob beramiz</h3>
+        <p>Telegramga mahsulot rasmini yuboring — narxi, oʻlchami va bor-yoʻqligini aytamiz.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHOLESALE -->
+  <section id="ulgurji" aria-labelledby="opt-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="opt">
+        <div>
+          <h2 id="opt-h" class="display">Doʻkoningiz uchun ulgurji narxlar</h2>
+          <p>Doʻkon egalari, onlayn sotuvchilar va Telegram kanal adminlari uchun alohida narxlar bor. Narxlarni telefon yoki Telegram orqali soʻrang.</p>
+          <div class="actions">
+            <a class="btn btn-tg" href="https://t.me/MONABRAND999" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Ulgurji narxni soʻrash</a>
+            <a class="btn btn-line" href="tel:+998772350777"><svg><use href="#i-phone"/></svg>+998 77 235 07 77</a>
+          </div>
+        </div>
+        <ul>
+          <li><div><b>Ulgurji mijozlar</b><span>Doʻkon va bozor sotuvchilari uchun partiya narxi</span></div></li>
+          <li><div><b>Kanal adminlari</b><span>Mahsulotlarimizni sotadigan adminlar uchun maxsus narx</span></div></li>
+          <li><div><b>Xaridorlar guruhi</b><span>Yangi kelgan mahsulotlar: <a href="https://t.me/HARIDORLARMONABRAND" target="_blank" rel="noopener" style="text-decoration:underline">@HARIDORLARMONABRAND</a></span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO ORDER -->
+  <section id="buyurtma" aria-labelledby="st-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="st-h" class="display">Qanday buyurtma beriladi</h2></div>
+      <div class="steps">
+        <div class="step"><h3>Mahsulotni tanlang</h3><p><a href="https://t.me/monabranduz" target="_blank" rel="noopener">@monabranduz</a> kanalidan yoqqan mahsulotni toping.</p></div>
+        <div class="step"><h3>Rasmini yuboring</h3><p>Mahsulot rasmini <a href="https://t.me/MONABRAND999" target="_blank" rel="noopener">@MONABRAND999</a> ga yuboring yoki qoʻngʻiroq qiling.</p></div>
+        <div class="step"><h3>Qabul qilib oling</h3><p>Chilonzordagi doʻkonimizdan olib keting yoki yetkazib berishni kelishib oling.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORE -->
+  <section id="dokon" aria-labelledby="dk-h" style="padding-top:0;padding-bottom:0">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="dk-h" class="display">Doʻkonimiz</h2></div>
+      <div class="store">
+        <div class="card">
+          <h3>Manzil va ish vaqti</h3>
+          <dl>
+            <dt>Manzil</dt><dd>Toshkent, Chilonzor tumani, Beshqoʻrgʻon mahallasi</dd>
+            <dt>Ish vaqti</dt><dd>09:00 dan 19:00 gacha</dd>
+            <dt>Dam olish</dt><dd class="off">Dushanba va juma</dd>
+          </dl>
+          <div class="actions">
+            <a class="btn btn-wine" href="https://yandex.uz/maps/10335/tashkent/search/MONABRAND/" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Yandex xaritada ochish</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Bogʻlanish</h3>
+          <dl>
+            <dt>Buyurtma</dt><dd><a href="https://t.me/MONABRAND999" target="_blank" rel="noopener">@MONABRAND999</a></dd>
+            <dt>Telefon</dt><dd><a href="tel:+998772350777">+998 77 235 07 77</a></dd>
+            <dt>Kanal</dt><dd><a href="https://t.me/monabranduz" target="_blank" rel="noopener">@monabranduz</a></dd>
+          </dl>
+          <div class="actions">
+            <a class="btn btn-tg" href="https://t.me/MONABRAND999" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegramda yozish</a>
+            <a class="btn btn-line" href="tel:+998772350777"><svg><use href="#i-phone"/></svg>Qoʻngʻiroq qilish</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#" class="mark"><b>MONA</b><span>brand</span></a>
+        <p style="margin-top:10px;max-width:26em">Xitoy original uy tekstili. Dona va ulgurji savdo. Toshkent, Chilonzor.</p>
+      </div>
+      <nav aria-label="Pastki menyu">
+        <a href="#katalog">Katalog</a>
+        <a href="#ulgurji">Ulgurji</a>
+        <a href="#buyurtma">Buyurtma</a>
+        <a href="#dokon">Doʻkon</a>
+        <a href="https://t.me/monabranduz" target="_blank" rel="noopener">Telegram kanal</a>
+      </nav>
+    </div>
+    <small>© <span id="y">2026</span> MONABRAND</small>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-tg" href="https://t.me/MONABRAND999" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Buyurtma</a>
+  <a class="btn btn-wine" href="tel:+998772350777"><svg><use href="#i-phone"/></svg>Qoʻngʻiroq</a>
+</div>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const info = {
+    pled:    ['Barashka pled', '150×200 va 200×230 oʻlchamlarda', '125 000'],
+    postel:  ['Postel toʻplami', 'Bir va ikki kishilik komplektlar', '130 000'],
+    xalat:   ['Xalat', 'Kattalar uchun, standart oʻlcham', '220 000'],
+    bolalar: ['Bolalar xalati', 'Quloqchali, 120–150 sm boʻyga', '95 000']
+  };
+  const tabs = document.querySelectorAll('.sw');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    const k = t.dataset.k;
+    tabs.forEach(x => x.setAttribute('aria-selected', x === t));
+    document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', s.dataset.k === k));
+    const [n, d, p] = info[k];
+    document.getElementById('l-name').textContent = n;
+    document.getElementById('l-desc').textContent = d;
+    document.getElementById('l-price').textContent = p;
+  }));
+</script>
+</body>
+</html>
